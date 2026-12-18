@@ -92,15 +92,11 @@ footer { padding-top: 16px; padding-bottom: 40px; }
     top: 0;
     left: -16px;
     right: -16px;
-    height: 230px;
-    background: linear-gradient(to bottom, rgba(20, 16, 28, .88), rgba(20, 16, 28, .56) 45%, transparent);
+    height: 128px;
+    background: linear-gradient(to bottom, rgba(20, 16, 28, .88), rgba(20, 16, 28, .48) 40%, transparent 84%);
     pointer-events: none;
   }
-  .page--dark .header::before {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, .36), rgba(255, 255, 255, .18) 45%, transparent);
-  }
   .page .header .identity { min-width: 0; gap: 12px; }
-  .header { text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
   .name { font-size: 17px; line-height: 22px; }
   .role { color: rgba(255, 255, 255, .92); }
   .role, .social-links { font-size: 15px; line-height: 21px; }
