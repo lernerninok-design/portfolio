@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
@@ -52,6 +52,60 @@ const projects = [
   },
 ];
 
+const englishProjects = [
+  {
+    period: 'August 2026–present', title: 'Student dashboard 🔥',
+    details: [
+      'Reframed the problem through user research;',
+      'Streamlined user flows, redesigned the dashboard UI, and introduced rankings and achievements;',
+      'Set up an AI agent workflow to build an interactive prototype (React, PWA); preparing the test app for deployment.',
+    ],
+  },
+  {
+    period: 'February–April 2026', title: 'A/B testing platform',
+    details: [
+      'Redesigned the core experiment creation flow;',
+      'Added configuration checks to flag issues before launch;',
+      'Conducted user interviews and built an interactive prototype in Cursor.',
+    ],
+  },
+  {
+    period: '2025–2026', title: 'Klyukva 2.0 design system',
+    details: [
+      'Built the core design system from scratch, with 170 components;',
+      'Designed its core architecture for scalability and adaptability;',
+      'Created design tokens, components, guidelines, and documentation.',
+    ],
+  },
+  {
+    period: 'August–December 2025', title: 'Dental care app',
+    details: [
+      'Researched the market and defined the app’s product logic;',
+      'Designed 30 end-to-end user flows;',
+      'Conducted moderated usability testing across three scenarios.',
+    ],
+  },
+];
+
+const copy = {
+  ru: {
+    intro: 'Привет! Я — продуктовый дизайнер, больше 4 лет проектирую интерфейсы, сложные продукты и дизайн-системы, из которых 1,5 года в роли lead',
+    focus: 'Сейчас развиваю навыки AI-native, работаю на стыке дизайна и фронтэнда:',
+    practice: 'от использования нейросетей для всего цикла проектирования продуктов до создания интерактивных прототипов',
+    light: 'Включить светлую тему', dark: 'Включить тёмную тему',
+    portfolio: 'Портфолио', social: 'Социальные ссылки', footer: 'Ссылки в подвале',
+    name: 'Нина Лернер', preview: 'Изображение проекта',
+  },
+  en: {
+    intro: 'Hi! I’m a product designer with over 4 years of experience designing interfaces, complex products, and design systems, including 1.5 years as a design lead.',
+    focus: 'I’m building my AI-native practice at the intersection of design and frontend development:',
+    practice: 'from using AI throughout the product design process to building interactive prototypes.',
+    light: 'Switch to light mode', dark: 'Switch to dark mode',
+    portfolio: 'Portfolio', social: 'Social links', footer: 'Footer links',
+    name: 'Nina Lerner', preview: 'Project preview',
+  },
+};
+
 const socialUrls = {
   CV: '/Nina-Lerner-CV.pdf',
   Email: 'mailto:nina.gara@yandex.ru',
@@ -59,9 +113,9 @@ const socialUrls = {
   Telegram: 'https://t.me/nina_lerner',
 };
 
-function SocialLinks({ footer = false }) {
+function SocialLinks({ footer = false, text }) {
   const labels = footer ? ['CV', 'Email', 'Dprofile', 'Telegram'] : ['CV', 'Dprofile', 'Telegram', 'Email'];
-  return <nav className={footer ? 'social-links social-links--footer' : 'social-links'} aria-label={footer ? 'Ссылки в подвале' : 'Социальные ссылки'}>
+  return <nav className={footer ? 'social-links social-links--footer' : 'social-links'} aria-label={footer ? text.footer : text.social}>
     {labels.map(label => <a
       key={label}
       href={socialUrls[label]}
@@ -71,23 +125,23 @@ function SocialLinks({ footer = false }) {
   </nav>;
 }
 
-function Header() {
+function Header({ text }) {
   return <header className="header content-width">
     <div className="identity">
-      <img className="avatar" src="/nina-avatar.png" alt="Нина Лернер" />
+      <img className="avatar" src="/nina-avatar.png" alt={text.name} />
       <div><div className="name">Nina Lerner</div><div className="role">Product UX/UI designer</div></div>
     </div>
-    <SocialLinks />
+    <SocialLinks text={text} />
   </header>;
 }
 
-function ProjectArt({ image, title }) {
-  return <div className={`project-art project-art--${image}`} aria-label={`Изображение проекта «${title}»`}>
+function ProjectArt({ image, title, text }) {
+  return <div className={`project-art project-art--${image}`} aria-label={`${text.preview}: ${title}`}>
     <img className="project-art-image" src={`/projects/${image}-color.png`} alt="" />
   </div>;
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, text }) {
   return <article className="project-card">
     <div className="project-copy">
       <div className="project-meta"><span>{project.category}</span>{project.ai && <><i /><span>AI</span></>}<i /><span>{project.period}</span></div>
@@ -97,24 +151,67 @@ function ProjectCard({ project }) {
       </div>
       <div className="metrics">{project.metrics.map(metric => <span key={metric.label} className={`metric metric--${metric.tone || 'muted'}`}>{metric.label}{metric.arrow && <span aria-hidden="true">{metric.tone === 'danger' ? '↘' : '↗'}</span>}</span>)}</div>
     </div>
-    <ProjectArt image={project.image} title={project.title} />
+    <ProjectArt image={project.image} title={project.title} text={text} />
   </article>;
 }
 
 function App() {
-  return <div className="page">
-    <img className="hero-art" src="/hero-keychain.png" alt="Декоративный брелок" />
-    <Header />
+  const [dark, setDark] = useState(() => new URLSearchParams(window.location.search).get('theme') === 'dark');
+
+  const [language, setLanguage] = useState(() => new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ru');
+  const text = copy[language];
+  const localizedProjects = projects.map((project, index) => language === 'en' ? { ...project, ...englishProjects[index] } : project);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const params = new URLSearchParams(window.location.search);
+      setDark(params.get('theme') === 'dark');
+      setLanguage(params.get('lang') === 'en' ? 'en' : 'ru');
+    };
+    window.addEventListener('popstate', syncTheme);
+    return () => window.removeEventListener('popstate', syncTheme);
+  }, []);
+
+  function toggleTheme() {
+    const nextDark = !dark;
+    const url = new URL(window.location.href);
+    if (nextDark) url.searchParams.set('theme', 'dark');
+    else url.searchParams.delete('theme');
+    window.history.pushState({}, '', url);
+    setDark(nextDark);
+  }
+
+  function toggleLanguage() {
+    const nextLanguage = language === 'ru' ? 'en' : 'ru';
+    const url = new URL(window.location.href);
+    if (nextLanguage === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    window.history.pushState({}, '', url);
+    setLanguage(nextLanguage);
+  }
+
+  return <div className={`page${dark ? ' page--dark' : ''}`} data-language={language}>
+    <div className="hero-art">
+      <img className="hero-keychain hero-keychain--light" src="/hero-keychain-light.png" alt="" />
+      <img className="hero-keychain hero-keychain--dark" src="/hero-keychain-dark.png" alt="" />
+      <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
+      <button className="language-toggle" onClick={toggleLanguage} aria-label={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} title={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} />
+    </div>
+    <Header text={text} />
     <main className="content-width main-content">
-      <section className="panel" aria-label="Портфолио">
+      <section className="panel" aria-label={text.portfolio}>
         <div className="intro">
-          <p>Привет! Я — продуктовый дизайнер, больше 4 лет проектирую интерфейсы, сложные продукты и дизайн-системы, из которых 1,5 года в роли lead</p>
-          <p>Сейчас развиваю навыки AI-native, работаю на стыке дизайна и фронтэнда:<br className="desktop-break" /> от использования нейросетей для всего цикла проектирования продуктов до создания интерактивных прототипов</p>
+          <p>{text.intro}</p>
+          <p>{text.focus}<br className="desktop-break" /> {text.practice}</p>
           <div className="skills">{skills.map(skill => <span className="skill" key={skill}>{skill}</span>)}</div>
         </div>
-        <div className="projects">{projects.map(project => <ProjectCard project={project} key={project.title} />)}</div>
+        <div className="projects">{localizedProjects.map(project => <ProjectCard project={project} text={text} key={project.image} />)}</div>
       </section>
-      <footer><SocialLinks footer /></footer>
+      <footer><SocialLinks footer text={text} /></footer>
     </main>
   </div>;
 }

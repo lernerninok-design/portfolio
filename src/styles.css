@@ -2,10 +2,18 @@
 html { min-width: 320px; }
 body { margin: 0; color: #171717; font-family: Geist, Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.page { min-height: 1659px; position: relative; overflow: hidden; background: #d1bec3 url('/portfolio-background.png') center top / cover no-repeat; }
+.page { min-height: 1659px; position: relative; overflow: hidden; background: #1b1b1b; transition: color 600ms ease; }
+.page::before { content: ''; position: absolute; inset: 0; background: #d1bec3 url('/portfolio-background.png') center top / cover no-repeat; opacity: 1; pointer-events: none; transition: opacity 600ms ease; will-change: opacity; }
 .content-width { width: 700px; margin-inline: auto; }
-.hero-art { position: absolute; z-index: 0; width: 434.4px; height: 380.4px; object-fit: contain; top: 0; left: calc(50% - 217.2px); pointer-events: none; }
-.header { position: relative; z-index: 1; height: 328px; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; }
+.hero-art { position: absolute; z-index: 1; width: 398px; aspect-ratio: 796 / 712; top: 0; left: 50%; transform: translateX(-50%); }
+.hero-keychain { position: absolute; width: 100%; height: auto; left: 0; pointer-events: none; transition: opacity 600ms ease; }
+.hero-keychain--light { top: -22.191%; }
+.hero-keychain--dark { top: 0; opacity: 0; }
+.theme-toggle { position: absolute; left: 51%; top: 27%; width: 21%; height: 24%; transform: rotate(-22deg); border: 0; border-radius: 26%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.language-toggle { position: absolute; left: 25%; top: 27%; width: 15%; height: 38%; transform: rotate(43deg); border: 0; border-radius: 30px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.theme-toggle:focus-visible, .language-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #17143e; }
+.header { position: relative; z-index: 2; height: 328px; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; pointer-events: none; }
+.header .identity, .header .social-links { pointer-events: auto; }
 .identity { display: flex; align-items: flex-start; gap: 16px; }
 .avatar { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex: none; }
 .name { font-size: 16px; line-height: 21px; font-weight: 500; }
@@ -43,10 +51,22 @@ h2 { font-size: 16px; line-height: 20px; font-weight: 500; margin: 0 0 8px; }
 footer { padding-top: 16px; padding-bottom: 40px; }
 .social-links--footer { padding: 0; width: 100%; color: #151515; }
 .social-links--footer a:first-child { margin-right: auto; }
+.panel, .skill, .metric, .project-card, .social-links--footer { transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease; }
+.page--dark { background-color: #1b1b1b; color: #f7f7f7; color-scheme: dark; }
+.page--dark::before { opacity: 0; }
+/* Keep an opaque base under the fading image to avoid a flash through the keychain. */
+.page--dark .hero-keychain--dark { opacity: 1; }
+.page--dark .panel { background-color: #282828; }
+.page--dark .skill, .page--dark .metric--muted { background-color: #484848; color: #f7f7f7; }
+.page--dark .project-card { border-color: #353535; }
+.page--dark .project-meta { color: #919191; }
+.page--dark .metric--positive { color: #a0deb4; background-color: #193b29; }
+.page--dark .metric--danger { color: #ef8d84; background-color: #471d19; }
+.page--dark .social-links--footer { color: #f7f7f7; }
 @media (max-width: 760px) {
   .page { min-height: 100vh; }
   .content-width { width: calc(100% - 32px); }
-  .hero-art { width: min(434.4px, 100vw); height: auto; top: 0; left: 50%; transform: translateX(-50%); }
+  .hero-art { width: min(398px, 100vw); }
   .header { height: 310px; flex-direction: column; justify-content: flex-start; gap: 18px; }
   .header .social-links { flex-wrap: wrap; gap: 16px; }
   .panel { padding: 26px 20px; }
@@ -56,4 +76,42 @@ footer { padding-top: 16px; padding-bottom: 40px; }
   .project-art { width: 100%; max-width: 288px; }
   .desktop-break { display: none; }
   .social-links--footer { gap: 14px; flex-wrap: wrap; }
+
+  .page .header {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .page .header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -16px;
+    right: -16px;
+    height: 230px;
+    background: linear-gradient(to bottom, rgba(20, 16, 28, .64), rgba(20, 16, 28, .3) 45%, transparent);
+    pointer-events: none;
+  }
+  .page--dark .header::before {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06) 45%, transparent);
+  }
+  .page .header .identity { min-width: 0; gap: 12px; }
+  .page .header .social-links {
+    flex-direction: column;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    flex: none;
+    gap: 12px;
+  }
+  .page .projects { margin-top: 24px; }
+  .page .project-card { grid-template-columns: minmax(0, 1fr); }
+  .page .project-copy { min-width: 0; min-height: 0; }
+  .page .metrics { margin-top: 0; }
+  .page .project-description { margin-bottom: 16px; }
+  .page .project-art { min-width: 0; max-width: min(288px, 100%); }
+  .page .project-art-image { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; }
 }
