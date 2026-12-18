@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
 
+const assetUrl = path => `${import.meta.env.BASE_URL}${path}`;
+
 const skills = ['B2B', 'B2C', 'EdTech', 'Web', 'Mobile', 'Design System', 'Codex', 'Claude', 'AI prototyping'];
 
 const projects = [
@@ -107,7 +109,7 @@ const copy = {
 };
 
 const socialUrls = {
-  CV: '/Nina-Lerner-CV.pdf',
+  CV: assetUrl('Nina-Lerner-CV.pdf'),
   Email: 'mailto:nina.gara@yandex.ru',
   Dprofile: 'https://dprofile.ru/nina_lerner',
   Telegram: 'https://t.me/nina_lerner',
@@ -128,7 +130,7 @@ function SocialLinks({ footer = false, text }) {
 function Header({ text }) {
   return <header className="header content-width">
     <div className="identity">
-      <img className="avatar" src="/nina-avatar.png" alt={text.name} />
+      <img className="avatar" src={assetUrl('nina-avatar.png')} alt={text.name} />
       <div><div className="name">Nina Lerner</div><div className="role">Product UX/UI designer</div></div>
     </div>
     <SocialLinks text={text} />
@@ -137,7 +139,7 @@ function Header({ text }) {
 
 function ProjectArt({ image, title, text }) {
   return <div className={`project-art project-art--${image}`} aria-label={`${text.preview}: ${title}`}>
-    <img className="project-art-image" src={`/projects/${image}-color.png`} alt="" />
+    <img className="project-art-image" src={assetUrl(`projects/${image}-color.png`)} alt="" />
   </div>;
 }
 
@@ -196,8 +198,8 @@ function App() {
 
   return <div className={`page${dark ? ' page--dark' : ''}`} data-language={language}>
     <div className="hero-art">
-      <img className="hero-keychain hero-keychain--light" src="/hero-keychain-light.png" alt="" />
-      <img className="hero-keychain hero-keychain--dark" src="/hero-keychain-dark.png" alt="" />
+      <img className="hero-keychain hero-keychain--light" src={assetUrl('hero-keychain-light.png')} alt="" />
+      <img className="hero-keychain hero-keychain--dark" src={assetUrl('hero-keychain-dark.png')} alt="" />
       <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
       <button className="language-toggle" onClick={toggleLanguage} aria-label={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} title={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} />
     </div>
