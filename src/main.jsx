@@ -140,6 +140,9 @@ function Header({ text }) {
 function ProjectArt({ image, title, text }) {
   return <div className={`project-art project-art--${image}`} aria-label={`${text.preview}: ${title}`}>
     <img className="project-art-image" src={assetUrl(`projects/${image}-color.png`)} alt="" />
+    {image === 'testing' && (
+      <img className="project-art-image project-art-image--gray" src={assetUrl('projects/testing-gray.png')} alt="" />
+    )}
   </div>;
 }
 
