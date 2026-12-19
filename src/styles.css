@@ -5,13 +5,15 @@ a { color: inherit; }
 .page { min-height: 1659px; position: relative; overflow: hidden; background: #1b1b1b; transition: color 600ms ease; }
 .page::before { content: ''; position: absolute; inset: 0; background: #d1bec3 url('/portfolio-background.png') center top / cover no-repeat; opacity: 1; pointer-events: none; transition: opacity 600ms ease; will-change: opacity; }
 .content-width { width: 700px; margin-inline: auto; }
-.hero-art { position: absolute; z-index: 1; width: 398px; aspect-ratio: 796 / 712; top: 0; left: 50%; transform: translateX(-50%); }
-.hero-keychain { position: absolute; width: 100%; height: auto; left: 0; pointer-events: none; transition: opacity 600ms ease; }
-.hero-keychain--light { top: -22.191%; }
-.hero-keychain--dark { top: 0; opacity: 0; }
-.theme-toggle { position: absolute; left: 51%; top: 27%; width: 21%; height: 24%; transform: rotate(-22deg); border: 0; border-radius: 26%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.language-toggle { position: absolute; left: 25%; top: 27%; width: 15%; height: 38%; transform: rotate(43deg); border: 0; border-radius: 30px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.theme-toggle:focus-visible, .language-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #17143e; }
+.hero-art { position: absolute; z-index: 1; width: min(398px, 100vw); aspect-ratio: 800 / 880; top: 0; left: 50%; transform: translate(-50%, -17.9545%); touch-action: pan-y pinch-zoom; }
+.hero-keychain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.keychain-charm { position: absolute; transform: translate(-50%, -50%) rotate(var(--angle)); border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y pinch-zoom; }
+.theme-toggle { border-radius: 28%; }
+.language-toggle { border-radius: 999px; }
+.keychain-charm:focus-visible, .keychain-motion:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #17143e; }
+.keychain-motion { position: absolute; z-index: 3; top: 274px; left: max(16px, calc(50% - 350px)); width: 40px; height: 40px; border: 1px solid #fff6; border-radius: 50%; color: #fff; background: #17143eab; cursor: pointer; }
+.keychain-motion span { display: inline-block; width: 9px; height: 12px; border-inline: 2px solid; vertical-align: middle; }
+.keychain-motion[data-paused="true"] span { width: 0; height: 0; border: 0; border-block: 6px solid transparent; border-left: 9px solid; }
 .header { position: relative; z-index: 2; height: 328px; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; pointer-events: none; }
 .header .identity, .header .social-links { pointer-events: auto; }
 .identity { display: flex; align-items: flex-start; gap: 16px; }
@@ -58,8 +60,6 @@ footer { padding-top: 16px; padding-bottom: 40px; }
 .panel, .skill, .metric, .project-card, .social-links--footer { transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease; }
 .page--dark { background-color: #1b1b1b; color: #f7f7f7; color-scheme: dark; }
 .page--dark::before { opacity: 0; }
-/* Keep an opaque base under the fading image to avoid a flash through the keychain. */
-.page--dark .hero-keychain--dark { opacity: 1; }
 .page--dark .panel { background-color: #282828; }
 .page--dark .skill, .page--dark .metric--muted { background-color: #484848; color: #f7f7f7; }
 .page--dark .project-card { border-color: #353535; }
@@ -70,7 +70,7 @@ footer { padding-top: 16px; padding-bottom: 40px; }
 @media (max-width: 760px) {
   .page { min-height: 100vh; }
   .content-width { width: calc(100% - 32px); }
-  .hero-art { width: min(398px, 100vw); }
+  .keychain-motion { top: 266px; left: 10px; width: 36px; height: 36px; }
   .header { height: 310px; flex-direction: column; justify-content: flex-start; gap: 18px; }
   .header .social-links { flex-wrap: wrap; gap: 16px; }
   .panel { padding: 26px 20px; }

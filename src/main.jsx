@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
+import { keychainFallbacks, mountKeychain } from '../prototypes/keychain/keychain.js';
 
 const assetUrl = path => `${import.meta.env.BASE_URL}${path}`;
 
@@ -160,6 +161,38 @@ function ProjectCard({ project, text }) {
   </article>;
 }
 
+function HeroKeychain({ dark, language, text, toggleTheme, toggleLanguage }) {
+  const stage = useRef(null);
+  const scene = useRef(null);
+  const [motionAvailable, setMotionAvailable] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const languageLabel = language === 'ru' ? 'Switch to English' : 'Переключить на русский';
+  const motionLabel = language === 'en'
+    ? (paused ? 'Enable motion' : 'Pause motion')
+    : (paused ? 'Включить движение' : 'Приостановить движение');
+
+  useEffect(() => {
+    const animation = mountKeychain(stage.current, { onMotionAvailability: setMotionAvailable });
+    scene.current = animation;
+    return () => animation.destroy();
+  }, []);
+
+  useEffect(() => { scene.current.setTheme(dark); }, [dark]);
+  useEffect(() => { scene.current.setPaused(paused); }, [paused]);
+
+  return <>
+    <div className="hero-art" ref={stage}>
+      <img className="hero-keychain" src={keychainFallbacks[dark ? 'dark' : 'light']} alt="" />
+      <canvas className="hero-keychain" aria-hidden="true" hidden />
+      <button className="keychain-charm theme-toggle" data-keychain-control="theme" type="button" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
+      <button className="keychain-charm language-toggle" data-keychain-control="language" type="button" onClick={toggleLanguage} lang={language === 'ru' ? 'en' : 'ru'} aria-label={languageLabel} title={languageLabel} />
+    </div>
+    <button className="keychain-motion" type="button" hidden={!motionAvailable} onClick={() => setPaused(!paused)} aria-label={motionLabel} title={motionLabel} data-paused={paused}>
+      <span aria-hidden="true" />
+    </button>
+  </>;
+}
+
 function App() {
   const [dark, setDark] = useState(() => new URLSearchParams(window.location.search).get('theme') === 'dark');
 
@@ -200,12 +233,7 @@ function App() {
   }
 
   return <div className={`page${dark ? ' page--dark' : ''}`} data-language={language}>
-    <div className="hero-art">
-      <img className="hero-keychain hero-keychain--light" src={assetUrl('hero-keychain-light.png')} alt="" />
-      <img className="hero-keychain hero-keychain--dark" src={assetUrl('hero-keychain-dark.png')} alt="" />
-      <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
-      <button className="language-toggle" onClick={toggleLanguage} aria-label={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} title={language === 'ru' ? 'Switch to English' : 'Переключить на русский'} />
-    </div>
+    <HeroKeychain dark={dark} language={language} text={text} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />
     <Header text={text} />
     <main className="content-width main-content">
       <section className="panel" aria-label={text.portfolio}>
