@@ -32,7 +32,7 @@ export const keychainConfig = {
       pivot: [403, 305], mass: 1.1, center: [491, 439], limit: 0.19, stiffness: 18, damping: 3.6,
       idle: [0.016, 2.4, 2.6], colliders: [[474, 404, 40], [510, 461, 53], [548, 465, 35]],
       hover: { radius: 59, forceMultiplier: 3.4, buttonRetention: 0.72 },
-      button: { center: [492, 439], width: 160, height: 162, angle: -22, hint: [532, 382], hintOffsetCssX: -3 },
+      button: { center: [492, 439], width: 160, height: 162, angle: -22, hint: [532, 382], hintOffsetCssX: -8 },
     },
     {
       id: 'human', image: 'human.png', origin: [0, 0], pivot: [388, 322],
