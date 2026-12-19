@@ -56,14 +56,3 @@ h1 { margin: 0; font-size: 18px; font-weight: 600; }
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
-#motion {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: var(--control);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-#motion:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

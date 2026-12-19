@@ -1,12 +1,9 @@
 import { mountKeychain } from './keychain.js';
 
-const motion = document.querySelector('#motion');
 const theme = document.querySelector('#theme');
 const language = document.querySelector('#language');
-let paused = new URL(location.href).searchParams.get('static') === '1';
 const scene = mountKeychain(document.querySelector('#stage'), {
-  paused,
-  onMotionAvailability: available => { motion.hidden = !available; },
+  paused: new URL(location.href).searchParams.get('static') === '1',
 });
 
 function syncPreferences() {
@@ -20,9 +17,6 @@ function syncPreferences() {
   theme.setAttribute('aria-pressed', dark);
   language.lang = english ? 'ru' : 'en';
   language.setAttribute('aria-label', english ? 'Переключить на русский' : 'Switch to English');
-  motion.textContent = english
-    ? (paused ? 'Enable motion' : 'Pause motion')
-    : (paused ? 'Включить движение' : 'Приостановить движение');
   scene.setTheme(dark);
 }
 
@@ -36,14 +30,8 @@ function toggle(parameter, value) {
 
 theme.addEventListener('click', () => toggle('theme', 'dark'));
 language.addEventListener('click', () => toggle('lang', 'en'));
-motion.addEventListener('click', () => {
-  paused = !paused;
-  scene.setPaused(paused);
-  syncPreferences();
-});
 window.addEventListener('popstate', () => {
-  paused = new URL(location.href).searchParams.get('static') === '1';
-  scene.setPaused(paused);
+  scene.setPaused(new URL(location.href).searchParams.get('static') === '1');
   syncPreferences();
 });
 syncPreferences();

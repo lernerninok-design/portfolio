@@ -1,11 +1,11 @@
 import { keychainConfig as config } from './config.js';
 
 export const keychainFallbacks = {
-  light: new URL('./images/reference.png', import.meta.url).href,
-  dark: new URL('./images/fallback-dark.png', import.meta.url).href,
+  light: new URL('./images/fallback-moon.png', import.meta.url).href,
+  dark: new URL('./images/reference.png', import.meta.url).href,
 };
 
-export function mountKeychain(stage, { dark = false, paused = false, onMotionAvailability } = {}) {
+export function mountKeychain(stage, { dark = false, paused = false } = {}) {
   const { width, height, collision } = config;
   const layers = config.layers.map(layer => ({ ...layer }));
   const canvas = stage.querySelector('canvas');
@@ -257,7 +257,6 @@ export function mountKeychain(stage, { dark = false, paused = false, onMotionAva
     } else if (!frame) {
       frame = requestAnimationFrame(tick);
     }
-    onMotionAvailability?.(ready && !reduced.matches);
   }
 
   function setTheme(nextDark) {

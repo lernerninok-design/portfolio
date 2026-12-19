@@ -164,33 +164,24 @@ function ProjectCard({ project, text }) {
 function HeroKeychain({ dark, language, text, toggleTheme, toggleLanguage }) {
   const stage = useRef(null);
   const scene = useRef(null);
-  const [motionAvailable, setMotionAvailable] = useState(false);
-  const [paused, setPaused] = useState(false);
   const languageLabel = language === 'ru' ? 'Switch to English' : 'Переключить на русский';
-  const motionLabel = language === 'en'
-    ? (paused ? 'Enable motion' : 'Pause motion')
-    : (paused ? 'Включить движение' : 'Приостановить движение');
 
   useEffect(() => {
-    const animation = mountKeychain(stage.current, { onMotionAvailability: setMotionAvailable });
+    const animation = mountKeychain(stage.current);
     scene.current = animation;
     return () => animation.destroy();
   }, []);
 
   useEffect(() => { scene.current.setTheme(dark); }, [dark]);
-  useEffect(() => { scene.current.setPaused(paused); }, [paused]);
 
-  return <>
+  return (
     <div className="hero-art" ref={stage}>
       <img className="hero-keychain" src={keychainFallbacks[dark ? 'dark' : 'light']} alt="" />
       <canvas className="hero-keychain" aria-hidden="true" hidden />
       <button className="keychain-charm theme-toggle" data-keychain-control="theme" type="button" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
       <button className="keychain-charm language-toggle" data-keychain-control="language" type="button" onClick={toggleLanguage} lang={language === 'ru' ? 'en' : 'ru'} aria-label={languageLabel} title={languageLabel} />
     </div>
-    <button className="keychain-motion" type="button" hidden={!motionAvailable} onClick={() => setPaused(!paused)} aria-label={motionLabel} title={motionLabel} data-paused={paused}>
-      <span aria-hidden="true" />
-    </button>
-  </>;
+  );
 }
 
 function App() {

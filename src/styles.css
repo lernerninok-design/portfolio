@@ -10,10 +10,7 @@ a { color: inherit; }
 .keychain-charm { position: absolute; transform: translate(-50%, -50%) rotate(var(--angle)); border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y pinch-zoom; }
 .theme-toggle { border-radius: 28%; }
 .language-toggle { border-radius: 999px; }
-.keychain-charm:focus-visible, .keychain-motion:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #17143e; }
-.keychain-motion { position: absolute; z-index: 3; top: 274px; left: max(16px, calc(50% - 350px)); width: 40px; height: 40px; border: 1px solid #fff6; border-radius: 50%; color: #fff; background: #17143eab; cursor: pointer; }
-.keychain-motion span { display: inline-block; width: 9px; height: 12px; border-inline: 2px solid; vertical-align: middle; }
-.keychain-motion[data-paused="true"] span { width: 0; height: 0; border: 0; border-block: 6px solid transparent; border-left: 9px solid; }
+.keychain-charm:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #17143e; }
 .header { position: relative; z-index: 2; height: 328px; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; pointer-events: none; }
 .header .identity, .header .social-links { pointer-events: auto; }
 .identity { display: flex; align-items: flex-start; gap: 16px; }
@@ -70,7 +67,6 @@ footer { padding-top: 16px; padding-bottom: 40px; }
 @media (max-width: 760px) {
   .page { min-height: 100vh; }
   .content-width { width: calc(100% - 32px); }
-  .keychain-motion { top: 266px; left: 10px; width: 36px; height: 36px; }
   .header { height: 310px; flex-direction: column; justify-content: flex-start; gap: 18px; }
   .header .social-links { flex-wrap: wrap; gap: 16px; }
   .panel { padding: 26px 20px; }
