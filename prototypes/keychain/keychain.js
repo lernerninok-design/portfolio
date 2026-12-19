@@ -172,7 +172,9 @@ export function mountKeychain(stage, { dark = false, paused = false } = {}) {
     context.fillStyle = 'rgba(255, 255, 255, 0.58)';
     context.strokeStyle = '#fff';
     for (const layer of buttons) {
-      const [x, y] = world(layer, layer.button.hint);
+      const { hint, hintOffsetCssX = 0 } = layer.button;
+      const [hintX, y] = world(layer, hint);
+      const x = hintX + hintOffsetCssX * canvasUnitsPerCssPixel;
       context.globalAlpha = opacity;
       context.lineWidth = dotStroke;
       context.beginPath();

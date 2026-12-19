@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
@@ -166,13 +166,13 @@ function HeroKeychain({ dark, language, text, toggleTheme, toggleLanguage }) {
   const scene = useRef(null);
   const languageLabel = language === 'ru' ? 'Switch to English' : 'Переключить на русский';
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const animation = mountKeychain(stage.current);
     scene.current = animation;
     return () => animation.destroy();
   }, []);
 
-  useEffect(() => { scene.current.setTheme(dark); }, [dark]);
+  useLayoutEffect(() => { scene.current.setTheme(dark); }, [dark]);
 
   return (
     <div className="hero-art" ref={stage}>
