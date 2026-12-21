@@ -28,7 +28,7 @@ a { color: inherit; }
 .skill, .metric { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 2px 6px; border-radius: 8px; font-size: 12px; line-height: 16px; white-space: nowrap; }
 .skill, .metric--muted { background: #f7f7fb; color: #919198; }
 .projects { margin-top: 32px; }
-.project-card { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 16px; padding: 24px 0; border-top: 1px solid #f0f0f4; cursor: pointer; }
+.project-card { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 16px; padding: 28px 0; border-top: 1px solid #f0f0f4; cursor: pointer; }
 .project-card:last-child { border-bottom: 0; padding-bottom: 0; }
 .project-copy { min-height: 224px; display: flex; flex-direction: column; align-items: flex-start; }
 .project-meta { display: flex; align-items: center; gap: 8px; color: #a1a1aa; font-size: 12px; line-height: 16px; }
@@ -41,10 +41,10 @@ h2 { font-size: 16px; line-height: 20px; font-weight: 500; margin: 0 0 8px; }
 .metric--positive { color: #24c84d; background: #e8ffed; gap: 5px; }
 .metric--danger { color: #ef535e; background: #fff0f0; gap: 5px; }
 .metric span { font-size: 15px; line-height: 12px; }
-.project-art { position: relative; width: 288px; aspect-ratio: 574 / 456; border-radius: 24px; overflow: hidden; background: #f9fafb; }
-.project-art--testing { aspect-ratio: 574 / 420; }
+.project-art { position: relative; width: 288px; aspect-ratio: 768 / 606; border-radius: 24px; overflow: hidden; background: #f9fafb; }
+.project-art--testing { aspect-ratio: 845 / 561; }
 .project-art--design-system { aspect-ratio: 574 / 452; }
-.project-art--mobile { aspect-ratio: 574 / 416; }
+.project-art--mobile { aspect-ratio: 792 / 561; }
 .project-art-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); transition: filter 220ms ease; }
 .project-art-image--gray { filter: none; transition: opacity 220ms ease; }
 @media (hover: hover) {
@@ -93,13 +93,13 @@ footer { padding-top: 16px; padding-bottom: 40px; }
     pointer-events: none;
   }
   .page .header .identity { min-width: 0; gap: 12px; }
-  .name { font-size: 17px; line-height: 22px; }
+  .name { font-size: 18px; line-height: 23px; }
   .role { color: rgba(255, 255, 255, .92); }
-  .role, .social-links { font-size: 15px; line-height: 21px; }
-  .intro, .project-details { font-size: 15px; line-height: 19px; }
-  h2 { font-size: 17px; line-height: 21px; }
-  .project-meta, .skill, .metric { font-size: 13px; line-height: 17px; }
-  .metric span { font-size: 16px; }
+  .role, .social-links { font-size: 16px; line-height: 22px; }
+  .intro, .project-details { font-size: 16px; line-height: 20px; }
+  h2 { font-size: 18px; line-height: 22px; }
+  .project-meta, .skill, .metric { font-size: 14px; line-height: 18px; }
+  .metric span { font-size: 17px; }
   .page .header .social-links {
     flex-direction: column;
     align-items: flex-end;
