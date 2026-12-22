@@ -1,0 +1,195 @@
+.visit-demo {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.visit-demo__layers {
+  /* Coordinates in the original 1292 × 698 phone artwork. */
+  --px: calc(100cqw / 1292);
+  --cycle: 3s;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.visit-demo__layers > * {
+  position: absolute;
+  left: calc(var(--x) * var(--px));
+  top: calc(var(--y) * var(--px));
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h, var(--w)) * var(--px));
+}
+
+.visit-demo__button {
+  background: #fff;
+}
+
+.visit-demo__button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--visit-background);
+  background-size: 100cqw auto;
+  background-position: calc(-1 * var(--x) * var(--px)) calc(-1 * var(--y) * var(--px));
+  animation: var(--press) var(--cycle) ease-in-out infinite;
+}
+
+.visit-demo__button--quick {
+  --x: 56;
+  --y: 190;
+  --w: 72;
+  --h: 80;
+  --press: visit-quick-press;
+}
+
+.visit-demo__button--home {
+  --x: 980;
+  --y: 584;
+  --w: 254;
+  --h: 39;
+  --press: visit-home-press;
+}
+
+.visit-demo__cursor {
+  --w: 64;
+  opacity: 0;
+}
+
+.visit-demo__cursor--quick {
+  --x: 192;
+  --y: 384;
+  animation: visit-quick-cursor var(--cycle) ease-in-out infinite;
+}
+
+.visit-demo__cursor--reminder {
+  --x: 1101;
+  --y: 461;
+  animation: visit-reminder-cursor var(--cycle) ease-in-out infinite;
+}
+
+.visit-demo__repeat {
+  --x: 716;
+  --y: 405;
+  --w: 161;
+  animation: visit-repeat var(--cycle) ease-in-out infinite;
+}
+
+.visit-demo__calendar {
+  --x: 991;
+  --y: 166;
+  --w: 231;
+  animation: visit-calendar var(--cycle) ease-in-out infinite;
+}
+
+.visit-demo__switch {
+  --x: 1186;
+  --y: 536;
+  --w: 36;
+  --h: 22;
+}
+
+.visit-demo__switch--on {
+  opacity: 0;
+  animation: visit-reminder-on var(--cycle) linear infinite;
+}
+
+.visit-demo__click {
+  --w: 28;
+  border: calc(2 * var(--px)) solid #4a93fc;
+  border-radius: 50%;
+  opacity: 0;
+  animation: var(--ripple) var(--cycle) ease-out infinite;
+}
+
+.visit-demo__click--quick {
+  --x: 100;
+  --y: 216;
+  --ripple: visit-quick-click;
+}
+
+.visit-demo__click--switch {
+  --x: 1190;
+  --y: 533;
+  --ripple: visit-switch-click;
+}
+
+.visit-demo__click--home {
+  --x: 1095;
+  --y: 589;
+  --ripple: visit-home-click;
+}
+
+@keyframes visit-quick-cursor {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: 1; transform: translate(0, 0); }
+  36%, 45% { opacity: 1; transform: translate(calc(-104 * var(--px)), calc(-179 * var(--px))); }
+  57%, 100% { opacity: 0; transform: translate(calc(-104 * var(--px)), calc(-179 * var(--px))); }
+}
+
+@keyframes visit-quick-press {
+  0%, 36%, 47%, 100% { transform: scale(1); }
+  40%, 43% { transform: scale(.96); }
+}
+
+@keyframes visit-quick-click {
+  0%, 37% { opacity: 0; transform: scale(.35); }
+  40% { opacity: .8; transform: scale(.5); }
+  56%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes visit-repeat {
+  0% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  23% { opacity: 1; transform: scale(1) rotate(0deg); }
+  82% { opacity: 1; transform: scale(1) rotate(180deg); }
+  100% { opacity: 0; transform: scale(.2) rotate(180deg); }
+}
+
+@keyframes visit-calendar {
+  0% { opacity: 0; transform: scale(.2) rotate(0); }
+  23% { opacity: 1; transform: scale(1.02) rotate(-5deg); }
+  40% { transform: scale(1) rotate(5deg); }
+  59% { transform: rotate(-4deg); }
+  77% { transform: rotate(3deg); }
+  92% { opacity: 1; transform: rotate(0); }
+  100% { opacity: 0; transform: rotate(0); }
+}
+
+@keyframes visit-reminder-cursor {
+  0%, 24% { opacity: 0; transform: translate(0, 0); }
+  32% { opacity: 1; transform: translate(0, 0); }
+  43%, 49% { opacity: 1; transform: translate(calc(77 * var(--px)), calc(60 * var(--px))); }
+  69%, 77% { opacity: 1; transform: translate(calc(-18 * var(--px)), calc(117 * var(--px))); }
+  88%, 100% { opacity: 0; transform: translate(calc(-18 * var(--px)), calc(117 * var(--px))); }
+}
+
+@keyframes visit-switch-click {
+  0%, 43% { opacity: 0; transform: scale(.35); }
+  46% { opacity: .8; transform: scale(.5); }
+  60%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes visit-reminder-on {
+  0%, 44% { opacity: 0; }
+  46%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes visit-home-press {
+  0%, 69%, 80%, 100% { transform: scale(1); }
+  73%, 76% { transform: scale(.97); }
+}
+
+@keyframes visit-home-click {
+  0%, 70% { opacity: 0; transform: scale(.35); }
+  73% { opacity: .8; transform: scale(.5); }
+  87%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit-demo__layers > *,
+  .visit-demo__button::before {
+    animation: none;
+  }
+}

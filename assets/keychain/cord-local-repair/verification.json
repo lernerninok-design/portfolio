@@ -1,0 +1,16 @@
+{
+  "source": "image 20.png",
+  "size": [
+    796,
+    870
+  ],
+  "changed_pixels": 1212,
+  "changed_bounds": [
+    516,
+    350,
+    587,
+    463
+  ],
+  "changed_outside_mask": 0,
+  "method": "Original texture cloned locally under original alpha; all pixels outside patch preserved exactly."
+}

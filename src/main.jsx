@@ -2,6 +2,8 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
+import { DentistryCase } from './dentistry-case.jsx';
+import { DesignSystemCase } from './design-system-case.jsx';
 import { keychainFallbacks, mountKeychain } from '../prototypes/keychain/keychain.js';
 
 const assetUrl = path => `${import.meta.env.BASE_URL}${path}`;
@@ -40,7 +42,7 @@ const projects = [
       'Оформила базу токенов, компонентов, гайдлайны и документацию.',
     ],
     metrics: [{ label: 'Adoption 50%', tone: 'positive', arrow: true }, { label: 'CSI 90%', tone: 'positive', arrow: true }, { label: 'Time to Market x2', tone: 'danger', arrow: true }],
-    art: 'design-system', image: 'design-system',
+    art: 'design-system', image: 'design-system', caseId: 'design-system',
   },
   {
     category: 'B2C', period: 'август-декабрь 2025',
@@ -50,8 +52,8 @@ const projects = [
       'Спроектировала 30 сквозных сценариев;',
       'Провела модерируемое ux-тестирование по 3 сценариям.',
     ],
-    metrics: [{ label: 'CR' }, { label: 'Success rate' }, { label: 'Retention' }],
-    art: 'dentistry', image: 'mobile',
+    metrics: [{ label: 'No-show rate', arrow: '↘' }, { label: 'Adoption', arrow: '↗' }, { label: 'Call Rate', arrow: '↘' }],
+    art: 'dentistry', image: 'mobile', caseId: 'dentistry',
   },
 ];
 
@@ -90,6 +92,11 @@ const englishProjects = [
   },
 ];
 
+const casePages = {
+  'design-system': DesignSystemCase,
+  dentistry: DentistryCase,
+};
+
 const copy = {
   ru: {
     intro: 'Привет! Я — продуктовый дизайнер, больше 4 лет проектирую интерфейсы, сложные продукты и дизайн-системы, из которых 1,5 года в роли lead',
@@ -97,7 +104,7 @@ const copy = {
     practice: 'от использования нейросетей для всего цикла проектирования продуктов до создания интерактивных прототипов',
     light: 'Включить светлую тему', dark: 'Включить тёмную тему',
     portfolio: 'Портфолио', social: 'Социальные ссылки', footer: 'Ссылки в подвале',
-    name: 'Нина Лернер', preview: 'Изображение проекта',
+    name: 'Нина Лернер', preview: 'Изображение проекта', home: 'На главную',
   },
   en: {
     intro: 'Hi! I’m a product designer with over 4 years of experience designing interfaces, complex products, and design systems, including 1.5 years as a design lead.',
@@ -105,7 +112,7 @@ const copy = {
     practice: 'from using AI throughout the product design process to building interactive prototypes.',
     light: 'Switch to light mode', dark: 'Switch to dark mode',
     portfolio: 'Portfolio', social: 'Social links', footer: 'Footer links',
-    name: 'Nina Lerner', preview: 'Project preview',
+    name: 'Nina Lerner', preview: 'Project preview', home: 'Back to home',
   },
 };
 
@@ -115,6 +122,13 @@ const socialUrls = {
   Dprofile: 'https://dprofile.ru/nina_lerner',
   Telegram: 'https://t.me/nina_lerner',
 };
+
+function caseUrl(caseId) {
+  const url = new URL(window.location.href);
+  if (caseId) url.searchParams.set('case', caseId);
+  else url.searchParams.delete('case');
+  return url.href;
+}
 
 function SocialLinks({ footer = false, text }) {
   const labels = footer ? ['CV', 'Email', 'Dprofile', 'Telegram'] : ['CV', 'Dprofile', 'Telegram', 'Email'];
@@ -128,12 +142,16 @@ function SocialLinks({ footer = false, text }) {
   </nav>;
 }
 
-function Header({ text }) {
+function Header({ text, homeHref }) {
+  const identity = <>
+    <img className="avatar" src={assetUrl('nina-avatar.png')} alt={text.name} />
+    <div><div className="name">Nina Lerner</div><div className="role">Product UX/UI designer</div></div>
+  </>;
+
   return <header className="header content-width">
-    <div className="identity">
-      <img className="avatar" src={assetUrl('nina-avatar.png')} alt={text.name} />
-      <div><div className="name">Nina Lerner</div><div className="role">Product UX/UI designer</div></div>
-    </div>
+    {homeHref
+      ? <a className="identity" href={homeHref} aria-label={text.home}>{identity}</a>
+      : <div className="identity">{identity}</div>}
     <SocialLinks text={text} />
   </header>;
 }
@@ -152,10 +170,15 @@ function ProjectCard({ project, text }) {
     <div className="project-copy">
       <div className="project-meta"><span>{project.category}</span>{project.ai && <><i /><span>AI</span></>}<i /><span>{project.period}</span></div>
       <div className="project-description">
-        <h2>{project.title}</h2>
+        <h2>{project.caseId
+          ? <a className="project-link" href={caseUrl(project.caseId)}>{project.title}</a>
+          : project.title}</h2>
         <ul className="project-details">{project.details.map(line => <li key={line}>{line}</li>)}</ul>
       </div>
-      <div className="metrics">{project.metrics.map(metric => <span key={metric.label} className={`metric metric--${metric.tone || 'muted'}`}>{metric.label}{metric.arrow && <span aria-hidden="true">{metric.tone === 'danger' ? '↘' : '↗'}</span>}</span>)}</div>
+      <div className="metrics">{project.metrics.map(metric => {
+        const arrow = metric.arrow === true ? (metric.tone === 'danger' ? '↘' : '↗') : metric.arrow;
+        return <span key={metric.label} className={`metric metric--${metric.tone || 'muted'}`}>{metric.label}{arrow && <span aria-hidden="true">{arrow}</span>}</span>;
+      })}</div>
     </div>
     <ProjectArt image={project.image} title={project.title} text={text} />
   </article>;
@@ -190,6 +213,9 @@ function App() {
   const [language, setLanguage] = useState(() => new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ru');
   const text = copy[language];
   const localizedProjects = projects.map((project, index) => language === 'en' ? { ...project, ...englishProjects[index] } : project);
+  const caseId = new URLSearchParams(window.location.search).get('case');
+  const activeCase = localizedProjects.find(project => project.caseId === caseId);
+  const CasePage = casePages[activeCase?.caseId];
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -223,18 +249,18 @@ function App() {
     setLanguage(nextLanguage);
   }
 
-  return <div className={`page${dark ? ' page--dark' : ''}`} data-language={language}>
-    <HeroKeychain dark={dark} language={language} text={text} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />
-    <Header text={text} />
+  return <div className={`page${dark ? ' page--dark' : ''}${activeCase ? ' page--case' : ''}`} data-language={language}>
+    {!activeCase && <HeroKeychain dark={dark} language={language} text={text} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />}
+    <Header text={text} homeHref={activeCase ? caseUrl() : undefined} />
     <main className="content-width main-content">
-      <section className="panel" aria-label={text.portfolio}>
+      {CasePage ? <CasePage project={activeCase} language={language} /> : <section className="panel" aria-label={text.portfolio}>
         <div className="intro">
           <p>{text.intro}</p>
           <p>{text.focus}<br className="desktop-break" /> {text.practice}</p>
           <div className="skills">{skills.map(skill => <span className="skill" key={skill}>{skill}</span>)}</div>
         </div>
         <div className="projects">{localizedProjects.map(project => <ProjectCard project={project} text={text} key={project.image} />)}</div>
-      </section>
+      </section>}
       <footer><SocialLinks footer text={text} /></footer>
     </main>
   </div>;
