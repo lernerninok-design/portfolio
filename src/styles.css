@@ -101,6 +101,9 @@ footer { padding-top: 16px; padding-bottom: 40px; }
 .case-images { display: flex; flex-direction: column; gap: 12px; }
 .case-placeholder { width: 100%; background: #f9fafb; border-radius: 12px; }
 .case-image { display: block; width: 100%; height: auto; border-radius: 12px; }
+[data-animation-ready="false"] :is(.booking-demo__layers, .visit-demo__layers) { visibility: hidden; }
+[data-animation-ready="false"] :is(.booking-demo__layers, .visit-demo__layers) *,
+[data-animation-ready="false"] :is(.booking-demo__layers, .visit-demo__layers) *::before { animation-play-state: paused; }
 .case-media { position: relative; }
 .case-media__zoom { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: zoom-in; }
 .case-media__zoom:focus-visible { outline: 2px solid #547ac3; outline-offset: 3px; }

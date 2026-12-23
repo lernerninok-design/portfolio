@@ -2,6 +2,7 @@ import React from 'react';
 import { CaseLayout, CaseSection } from './case-layout.jsx';
 import { CaseMedia } from './case-media.jsx';
 import { DentistryBookingDemo } from './dentistry-booking-demo.jsx';
+import { DentistryFirstVisitDemo } from './dentistry-first-visit-demo.jsx';
 import { DentistryVisitDemo } from './dentistry-visit-demo.jsx';
 
 const imageBase = `${import.meta.env.BASE_URL}projects/dentistry/`;
@@ -10,6 +11,7 @@ const caseText = {
   ru: {
     title: 'Как приложение для стоматологии передало пациентам управление визитами и разгрузило администраторов',
     context: 'Контекст',
+    firstVisitDemoAlt: 'Три телефона. На среднем после заставки «Одонтия» курсор закрывает знакомство с приложением, повторяет запись, выбирает оплату после приёма и включает напоминание на экране подтверждения.',
     introduction: '«Одонтия» — сеть стоматологических клиник. Целевая аудитория — пациенты, которые записываются на приём и управляют визитами. Я отвечала за сценарий записи и управления визитом в мобильном приложении. Мы выпустили MVP, чтобы дать пациентам полный контроль над визитом и разгрузить администраторов.',
     facts: [
       ['Роль', 'продуктовый дизайнер, зона ответственности: сценарий записи и управления визитами, визуальное оформление'],
@@ -53,6 +55,7 @@ const caseText = {
   en: {
     title: 'How a dental care app gave patients control over their visits and reduced the workload for reception staff',
     context: 'Context',
+    firstVisitDemoAlt: 'Three phones. On the center phone, the cursor closes the Odontia introduction, repeats a booking, selects payment after the visit, and enables reminders on the confirmation screen.',
     introduction: 'Odontia is a network of dental clinics. The app serves patients who book appointments and manage their visits. I was responsible for the booking and visit management flow. We released an MVP to give patients full control over their visits and reduce the workload for reception staff.',
     facts: [
       ['Role', 'product designer, responsible for the booking and visit management flow and visual design'],
@@ -103,7 +106,7 @@ export function DentistryCase({ project, language }) {
       <p>{text.introduction}</p>
       <div>{text.facts.map(([label, value]) => <div key={label}><strong>{label}</strong> — {value}</div>)}</div>
     </CaseSection>
-    <div className="case-placeholder" style={{ aspectRatio: '646 / 320' }} aria-hidden="true" />
+    <CaseMedia language={language}><DentistryFirstVisitDemo alt={text.firstVisitDemoAlt} /></CaseMedia>
     <CaseSection title={text.task}>
       {text.taskDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </CaseSection>

@@ -1,10 +1,12 @@
 import React from 'react';
+import { useCaseAnimationReady } from './use-case-animation-ready.js';
 import './dentistry-visit-demo.css';
 
 const images = `${import.meta.env.BASE_URL}projects/dentistry/visit-demo/`;
 
 export function DentistryVisitDemo({ alt }) {
-  return <div className="visit-demo" style={{ '--visit-background': `url("${images}phones.png")` }}>
+  const [ref, ready] = useCaseAnimationReady();
+  return <div className="visit-demo" ref={ref} data-animation-ready={ready} style={{ '--visit-background': `url("${images}phones.png")` }}>
     <img className="case-image" src={`${images}phones.png`} alt={alt} width={1938} height={1047} />
     <div className="visit-demo__layers" aria-hidden="true">
       <span className="visit-demo__button visit-demo__button--quick" />
