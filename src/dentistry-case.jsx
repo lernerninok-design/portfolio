@@ -117,17 +117,17 @@ export function DentistryCase({ project, language }) {
       <p>{text.constraintDetails}</p>
     </CaseSection>
     <CaseSection title={text.solutions}>
-      <h3>{text.booking}</h3>
+      <h3>1. {text.booking}</h3>
       {text.bookingDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </CaseSection>
     <div className="case-images">
       <CaseMedia language={language}><DentistryBookingDemo alt={text.bookingDemoAlt} /></CaseMedia>
       <CaseMedia language={language}>
-        <img className="case-image" src={`${imageBase}appointment-screens.png`} alt={text.appointmentScreensAlt} width={1292} height={1614} loading="lazy" />
+        <img className="case-image" src={`${imageBase}appointment-screens.png`} alt={text.appointmentScreensAlt} width={1938} height={2421} loading="lazy" />
       </CaseMedia>
     </div>
     <section className="case-copy">
-      <h3>{text.rescheduling}</h3>
+      <h3>2. {text.rescheduling}</h3>
       <p>{text.reschedulingDetails}</p>
     </section>
     <CaseMedia language={language}><DentistryVisitDemo alt={text.visitDemoAlt} /></CaseMedia>
