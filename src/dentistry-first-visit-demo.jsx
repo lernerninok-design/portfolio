@@ -196,7 +196,7 @@ function Press({ motion, screen, x, y, width, height, radius }) {
   }} />;
 }
 
-export function DentistryFirstVisitDemo({ alt }) {
+export function DentistryFirstVisitDemo({ alt, dark }) {
   const [illustrationRef, ready] = useCaseAnimationReady();
   const stageRef = useRef(null);
 
@@ -206,7 +206,7 @@ export function DentistryFirstVisitDemo({ alt }) {
   }, [ready]);
 
   return <div className="first-visit" ref={illustrationRef}>
-    <img className="case-image" src={`${images}cover.png`} alt={alt} width={1938} height={1047} />
+    <img className="case-image" src={`${images}${dark ? 'cover-dark' : 'cover'}.png`} alt={alt} width={dark ? 1292 : 1938} height={dark ? 698 : 1047} />
     <div className="first-visit__phone" ref={stageRef} aria-hidden="true">
       <div className="first-visit__viewport">
         {scenes.map(([name]) => <div key={name} className="first-visit__screen" data-motion={name}>

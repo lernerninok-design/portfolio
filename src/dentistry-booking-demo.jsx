@@ -5,13 +5,13 @@ import './dentistry-booking-demo.css';
 const dentistryImages = `${import.meta.env.BASE_URL}projects/dentistry/`;
 const bookingImages = `${dentistryImages}booking-demo/`;
 const cursor = `${dentistryImages}visit-demo/cursor.png`;
-const preview = `${bookingImages}preview.png`;
 const taxiButton = `${bookingImages}taxi-active.png`;
 
-export function DentistryBookingDemo({ alt }) {
+export function DentistryBookingDemo({ alt, dark }) {
+  const preview = `${bookingImages}${dark ? 'preview-dark' : 'preview'}.png`;
   const [ref, ready] = useCaseAnimationReady(taxiButton);
   return <div className="booking-demo" ref={ref} data-animation-ready={ready} style={{ '--booking-preview': `url("${preview}")` }}>
-    <img className="case-image" src={preview} alt={alt} width={1938} height={1047} />
+    <img className="case-image" src={preview} alt={alt} width={dark ? 1292 : 1938} height={dark ? 698 : 1047} />
     <div className="booking-demo__layers" aria-hidden="true">
       <span className="booking-demo__taxi">
         <span className="booking-demo__taxi-press">
@@ -32,7 +32,8 @@ export function DentistryBookingDemo({ alt }) {
 
       <span className="booking-demo__calendar-space" />
       <img className="booking-demo__calendar" src={`${dentistryImages}visit-demo/calendar.png`} alt="" />
-      <img className="booking-demo__reminder" src={`${dentistryImages}visit-demo/switch-on.png`} alt="" />
+      {dark && <img className="booking-demo__reminder booking-demo__reminder--off" src={`${dentistryImages}visit-demo/switch-off.png`} alt="" />}
+      <img className="booking-demo__reminder booking-demo__reminder--on" src={`${dentistryImages}visit-demo/switch-on.png`} alt="" />
       <div className="booking-demo__home">
         <img src={`${bookingImages}home-dimmed.png`} alt="" />
       </div>

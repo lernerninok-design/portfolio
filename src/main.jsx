@@ -253,7 +253,7 @@ function App() {
     {!activeCase && <HeroKeychain dark={dark} language={language} text={text} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />}
     <Header text={text} homeHref={activeCase ? caseUrl() : undefined} />
     <main className="content-width main-content">
-      {CasePage ? <CasePage project={activeCase} language={language} /> : <section className="panel" aria-label={text.portfolio}>
+      {CasePage ? <CasePage key={`${activeCase.caseId}-${dark}`} project={activeCase} language={language} dark={dark} /> : <section className="panel" aria-label={text.portfolio}>
         <div className="intro">
           <p>{text.intro}</p>
           <p>{text.focus}<br className="desktop-break" /> {text.practice}</p>

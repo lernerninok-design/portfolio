@@ -90,6 +90,8 @@ footer { padding-top: 16px; padding-bottom: 40px; }
 .case-heading .project-meta { gap: 6px; color: inherit; }
 .case-heading .project-meta i { width: 2px; height: 2px; background: currentColor; }
 .page .case-panel { display: flex; flex-direction: column; gap: 32px; background-color: white; color: #171717; font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+.page--dark.page--case :is(.case-panel, .case-media-dialog) { background-color: #292929; color: #fff; }
+.page--dark.page--case .case-media-dialog__toolbar button { background: #444; }
 .case-section { display: grid; gap: 16px; }
 .case-section h2 { margin: 0; font-size: 20px; line-height: 26px; }
 .case-copy { display: grid; gap: 8px; }

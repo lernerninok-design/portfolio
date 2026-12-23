@@ -151,6 +151,13 @@
   --y: 793;
   --w: 54;
   --h: 33;
+}
+
+.booking-demo__reminder--off {
+  visibility: visible;
+}
+
+.booking-demo__reminder--on {
   opacity: 0;
   animation: booking-reminder var(--cycle) ease-in-out infinite;
 }

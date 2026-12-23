@@ -4,10 +4,11 @@ import './dentistry-visit-demo.css';
 
 const images = `${import.meta.env.BASE_URL}projects/dentistry/visit-demo/`;
 
-export function DentistryVisitDemo({ alt }) {
+export function DentistryVisitDemo({ alt, dark }) {
   const [ref, ready] = useCaseAnimationReady();
-  return <div className="visit-demo" ref={ref} data-animation-ready={ready} style={{ '--visit-background': `url("${images}phones.png")` }}>
-    <img className="case-image" src={`${images}phones.png`} alt={alt} width={1938} height={1047} />
+  const preview = `${images}${dark ? 'phones-dark' : 'phones'}.png`;
+  return <div className="visit-demo" ref={ref} data-animation-ready={ready} style={{ '--visit-background': `url("${preview}")` }}>
+    <img className="case-image" src={preview} alt={alt} width={dark ? 1292 : 1938} height={dark ? 698 : 1047} />
     <div className="visit-demo__layers" aria-hidden="true">
       <span className="visit-demo__button visit-demo__button--quick" />
       <span className="visit-demo__button visit-demo__button--home" />

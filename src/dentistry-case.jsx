@@ -98,15 +98,16 @@ const caseText = {
   },
 };
 
-export function DentistryCase({ project, language }) {
+export function DentistryCase({ project, language, dark }) {
   const text = caseText[language];
+  const themeSuffix = dark ? '-dark' : '';
 
   return <CaseLayout title={text.title} project={project}>
     <CaseSection title={text.context}>
       <p>{text.introduction}</p>
       <div>{text.facts.map(([label, value]) => <div key={label}><strong>{label}</strong> — {value}</div>)}</div>
     </CaseSection>
-    <CaseMedia language={language}><DentistryFirstVisitDemo alt={text.firstVisitDemoAlt} /></CaseMedia>
+    <CaseMedia language={language}><DentistryFirstVisitDemo alt={text.firstVisitDemoAlt} dark={dark} /></CaseMedia>
     <CaseSection title={text.task}>
       {text.taskDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </CaseSection>
@@ -124,16 +125,16 @@ export function DentistryCase({ project, language }) {
       {text.bookingDetails.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </CaseSection>
     <div className="case-images">
-      <CaseMedia language={language}><DentistryBookingDemo alt={text.bookingDemoAlt} /></CaseMedia>
+      <CaseMedia language={language}><DentistryBookingDemo alt={text.bookingDemoAlt} dark={dark} /></CaseMedia>
       <CaseMedia language={language}>
-        <img className="case-image" src={`${imageBase}appointment-screens.png`} alt={text.appointmentScreensAlt} width={1938} height={2421} loading="lazy" />
+        <img className="case-image" src={`${imageBase}appointment-screens${themeSuffix}.png`} alt={text.appointmentScreensAlt} width={1938} height={2421} loading="lazy" />
       </CaseMedia>
     </div>
     <section className="case-copy">
       <h3>2. {text.rescheduling}</h3>
       <p>{text.reschedulingDetails}</p>
     </section>
-    <CaseMedia language={language}><DentistryVisitDemo alt={text.visitDemoAlt} /></CaseMedia>
+    <CaseMedia language={language}><DentistryVisitDemo alt={text.visitDemoAlt} dark={dark} /></CaseMedia>
     <CaseSection title={text.result}>
       <p>{text.metricsIntro}<br />{text.metrics.map(metric => <span className="case-metric" key={metric}>{metric}</span>)}</p>
       <p><strong>{text.outcomeLabel}</strong> {text.outcome}</p>
