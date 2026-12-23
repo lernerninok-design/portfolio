@@ -19,7 +19,7 @@ const projects = [
       'Сократила userflow, пересобрали UI кабинета, внедрила рейтинги и достижения',
       'Собрала агентскую среду для интерактивного прототипа (React, PWA), подготовливаю деплой тестового приложения.',
     ],
-    metrics: [{ label: 'Steps x2', tone: 'danger', arrow: true }, { label: 'Success rate' }, { label: 'Retention' }],
+    metrics: [{ label: 'Steps x2', tone: 'danger', arrow: true }, { label: 'Success rate', arrow: '↗' }, { label: 'Retention', arrow: '↗' }],
     art: 'student', image: 'student',
   },
   {
@@ -41,7 +41,7 @@ const projects = [
       'Спроектировала архитектуру ядра для масштабирования и адаптации;',
       'Оформила базу токенов, компонентов, гайдлайны и документацию.',
     ],
-    metrics: [{ label: 'Adoption 50%', tone: 'positive', arrow: true }, { label: 'CSI 90%', tone: 'positive', arrow: true }, { label: 'Time to Market x2', tone: 'danger', arrow: true }],
+    metrics: [{ label: 'Adoption 55%', tone: 'positive', arrow: true }, { label: 'CSI 90%', tone: 'positive', arrow: true }, { label: 'Time to Market x2', tone: 'danger', arrow: true }],
     art: 'design-system', image: 'design-system', caseId: 'design-system',
   },
   {
@@ -99,7 +99,7 @@ const casePages = {
 
 const copy = {
   ru: {
-    intro: 'Привет! Я — продуктовый дизайнер, больше 4 лет проектирую интерфейсы, сложные продукты и дизайн-системы, из которых 1,5 года в роли lead',
+    intro: 'Привет! Я — продуктовый дизайнер, 5 лет проектирую интерфейсы, сложные продукты и дизайн-системы, из которых 1,5 года в роли lead',
     focus: 'Сейчас развиваю навыки AI-native, работаю на стыке дизайна и фронтэнда:',
     practice: 'от использования нейросетей для всего цикла проектирования продуктов до создания интерактивных прототипов',
     light: 'Включить светлую тему', dark: 'Включить тёмную тему',
@@ -107,7 +107,7 @@ const copy = {
     name: 'Нина Лернер', preview: 'Изображение проекта', home: 'На главную',
   },
   en: {
-    intro: 'Hi! I’m a product designer with over 4 years of experience designing interfaces, complex products, and design systems, including 1.5 years as a design lead.',
+    intro: 'Hi! I’m a product designer with 5 years of experience designing interfaces, complex products, and design systems, including 1.5 years as a design lead.',
     focus: 'I’m building my AI-native practice at the intersection of design and frontend development:',
     practice: 'from using AI throughout the product design process to building interactive prototypes.',
     light: 'Switch to light mode', dark: 'Switch to dark mode',
@@ -156,22 +156,28 @@ function Header({ text, homeHref }) {
   </header>;
 }
 
-function ProjectArt({ image, title, text }) {
-  return <div className={`project-art project-art--${image}`} aria-label={`${text.preview}: ${title}`}>
-    <img className="project-art-image" src={assetUrl(`projects/${image}-color.png`)} alt="" />
-    {image !== 'design-system' && (
-      <img className="project-art-image project-art-image--gray" src={assetUrl(`projects/${image}-gray.png`)} alt="" />
-    )}
-  </div>;
+function ProjectArt({ image, title, text, href }) {
+  const Preview = href ? 'a' : 'div';
+
+  return <Preview className="project-art-trigger" href={href} tabIndex={href ? -1 : undefined} aria-label={`${text.preview}: ${title}`}>
+    <div className={`project-art project-art--${image}`}>
+      <img className="project-art-image" src={assetUrl(`projects/${image}-color.png`)} alt="" />
+      {image !== 'design-system' && (
+        <img className="project-art-image project-art-image--gray" src={assetUrl(`projects/${image}-gray.png`)} alt="" />
+      )}
+    </div>
+  </Preview>;
 }
 
 function ProjectCard({ project, text }) {
+  const href = project.caseId ? caseUrl(project.caseId) : undefined;
+
   return <article className="project-card">
     <div className="project-copy">
       <div className="project-meta"><span>{project.category}</span>{project.ai && <><i /><span>AI</span></>}<i /><span>{project.period}</span></div>
       <div className="project-description">
-        <h2>{project.caseId
-          ? <a className="project-link" href={caseUrl(project.caseId)}>{project.title}</a>
+        <h2>{href
+          ? <a className="project-link" href={href}>{project.title}</a>
           : project.title}</h2>
         <ul className="project-details">{project.details.map(line => <li key={line}>{line}</li>)}</ul>
       </div>
@@ -180,7 +186,7 @@ function ProjectCard({ project, text }) {
         return <span key={metric.label} className={`metric metric--${metric.tone || 'muted'}`}>{metric.label}{arrow && <span aria-hidden="true">{arrow}</span>}</span>;
       })}</div>
     </div>
-    <ProjectArt image={project.image} title={project.title} text={text} />
+    <ProjectArt image={project.image} title={project.title} text={text} href={href} />
   </article>;
 }
 
