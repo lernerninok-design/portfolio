@@ -165,7 +165,7 @@ function Header({ text, homeHref, dark, language, toggleTheme, toggleLanguage })
         <img src={assetUrl(`switches/${nextLanguage}.svg`)} alt="" width="43" height="21" />
       </button>
       <button type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
-        <img src={assetUrl(`switches/${dark ? 'light' : 'dark'}.svg`)} alt="" width="21" height="21" />
+        <img src={assetUrl(`switches/${dark ? 'light' : 'dark'}.svg?v=2`)} alt="" width="21" height="21" />
       </button>
     </div>}
     <SocialLinks text={text} />
