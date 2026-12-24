@@ -5,7 +5,7 @@ const labels = {
   en: { zoom: 'Enlarge illustration', close: 'Close', preview: 'Illustration preview' },
 };
 
-export function CaseMedia({ language, children }) {
+export function CaseMedia({ language, children, interactive = false }) {
   const dialog = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const text = labels[language];
@@ -17,7 +17,13 @@ export function CaseMedia({ language, children }) {
 
   return <div className="case-media">
     {children}
-    <button className="case-media__zoom" type="button" aria-label={text.zoom} aria-haspopup="dialog" onClick={openPreview} />
+    <button
+      className={interactive ? 'case-media__zoom case-media__zoom--corner' : 'case-media__zoom'}
+      type="button"
+      aria-label={text.zoom}
+      aria-haspopup="dialog"
+      onClick={openPreview}
+    />
     <dialog className="case-media-dialog" ref={dialog} aria-label={text.preview} onClose={() => setExpanded(false)}>
       <div className="case-media-dialog__toolbar">
         <button type="button" autoFocus onClick={() => dialog.current.close()}>{text.close}</button>

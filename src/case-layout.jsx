@@ -5,7 +5,11 @@ export function CaseLayout({ title, summary, project, children }) {
     <div className="case-heading">
       <h1 id="case-title">{title}</h1>
       {summary && <p className="case-summary">{summary}</p>}
-      <div className="project-meta"><span>{project.category}</span><i /><span>{project.period}</span></div>
+      <div className="project-meta">
+        <span>{project.category}</span>
+        {project.ai && <><i /><span>AI</span></>}
+        <i /><span>{project.period}</span>
+      </div>
     </div>
     <div className="panel case-panel">{children}</div>
   </article>;

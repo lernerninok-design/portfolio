@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'geist/css/sans.css';
 import './styles.css';
+import { ABTestingCase } from './ab-testing-case.jsx';
 import { DentistryCase } from './dentistry-case.jsx';
 import { DesignSystemCase } from './design-system-case.jsx';
 import { keychainFallbacks, mountKeychain } from '../prototypes/keychain/keychain.js';
@@ -31,7 +32,7 @@ const projects = [
       'Провела серию интервью и собрала интерактивный прототип в Cursor.',
     ],
     metrics: [{ label: 'CSAT 0.6', tone: 'positive', arrow: true }, { label: 'Adoption 33%', tone: 'positive', arrow: true }, { label: 'Success rate 100%', tone: 'positive', arrow: true }],
-    art: 'experiments', image: 'testing',
+    art: 'experiments', image: 'testing', caseId: 'ab-testing',
   },
   {
     category: 'B2B', period: '2025-2026',
@@ -93,6 +94,7 @@ const englishProjects = [
 ];
 
 const casePages = {
+  'ab-testing': ABTestingCase,
   'design-system': DesignSystemCase,
   dentistry: DentistryCase,
 };
