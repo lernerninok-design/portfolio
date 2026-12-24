@@ -1,11 +1,16 @@
 import React from 'react';
 import { CaseLayout, CaseSection } from './case-layout.jsx';
 import { CaseComparison } from './case-comparison.jsx';
+import { CaseMedia } from './case-media.jsx';
 
 const comparisonPath = `${import.meta.env.BASE_URL}projects/ab-testing`;
+const solutionShots = [[3], [4], [5, 6]];
 
 const copy = {
   ru: {
+    overviewAlt: 'Коллаж экранов платформы A/B-тестирования',
+    comparisonNames: ['Главная страница проекта', 'Список экспериментов', 'Настройка эксперимента', 'Отчёт эксперимента'],
+    researchVideoLabel: 'Видео к разделу «Проблема и погружение»',
     title: <>Как я упростила запуск <span className="ab-test-term">A/B-тестов</span><br />во внутренней платформе</>,
     context: 'Контекст',
     contextText: [
@@ -58,7 +63,6 @@ const copy = {
           'В самой карточке эксперимента я сохранила привычную последовательность настройки, там, где нужно принять решение, добавила пояснения и примеры. В проектируемом сценарии пользователь может создать или продублировать эксперимент, задать аудиторию и целевые метрики, воспользоваться калькулятором значимости и проверить тестируемые страницы. Для экспериментов, где нужно изменить саму страницу, я спроектировала сценарий с визуальным редактором.',
           'В отчёт я добавила фильтры для работы с выборкой и показатели статистической значимости. Пользователь может изучить нужный срез данных и оценить, насколько уверенно можно интерпретировать результат.',
         ],
-        extraPlaceholder: true,
       },
     ],
     results: 'Результаты',
@@ -68,6 +72,9 @@ const copy = {
     ],
   },
   en: {
+    overviewAlt: 'Collage of the A/B testing platform screens',
+    comparisonNames: ['Project dashboard', 'Experiment list', 'Experiment setup', 'Experiment report'],
+    researchVideoLabel: 'Problem and research video',
     title: <>How I simplified launching A/B tests<br />on an internal platform</>,
     context: 'Context',
     contextText: [
@@ -120,7 +127,6 @@ const copy = {
           'I kept the familiar setup sequence and added explanations and examples where users need to make a decision. In the proposed flow, users can create or duplicate an experiment, define the audience and target metrics, use a significance calculator, and check the pages under test. For experiments that require changes to the page itself, I designed a flow with a visual editor.',
           'I added sample filters and statistical significance indicators to the report. Users can review the subset of data they need and assess how confidently they can interpret the result.',
         ],
-        extraPlaceholder: true,
       },
     ],
     results: 'Results',
@@ -130,14 +136,6 @@ const copy = {
     ],
   },
 };
-
-function Placeholder({ split = false, tall = false }) {
-  return <div
-    aria-hidden="true"
-    className={split ? 'case-placeholder ab-placeholder ab-placeholder--split' : 'case-placeholder ab-placeholder'}
-    style={{ aspectRatio: tall ? '646 / 320' : '646 / 215' }}
-  />;
-}
 
 export function ABTestingCase({ project, language }) {
   const text = copy[language];
@@ -149,7 +147,9 @@ export function ABTestingCase({ project, language }) {
         {text.facts.map(([label, detail]) => <p key={label}><strong>{label}</strong> — {detail}</p>)}
       </div>
     </CaseSection>
-    <CaseComparison before={`${comparisonPath}/before.png`} after={`${comparisonPath}/after.png`} language={language} />
+    <CaseMedia language={language}>
+      <img className="case-image" src={`${comparisonPath}/overview.png`} alt={text.overviewAlt} width="1938" height="1047" />
+    </CaseMedia>
 
     <CaseSection title={text.task}>
       <p>{text.taskText}</p>
@@ -159,7 +159,17 @@ export function ABTestingCase({ project, language }) {
     <CaseSection title={text.research}>
       {text.researchText.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </CaseSection>
-    <Placeholder />
+    <video
+      className="case-image case-video"
+      src={`${comparisonPath}/research.mp4`}
+      width="1920"
+      height="1080"
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-label={text.researchVideoLabel}
+    />
 
     <CaseSection title={text.process}>
       <div className="ab-process-findings">
@@ -171,17 +181,21 @@ export function ABTestingCase({ project, language }) {
       <p>{text.priorities}</p>
       <p><strong>{text.testing[0]}</strong> {text.testing[1]}</p>
     </CaseSection>
-    <Placeholder split tall />
 
     <CaseSection title={text.solutions}>
       <div className="case-images ab-solutions">
-        {text.solutionList.map(({ title, paragraphs, extraPlaceholder }, index) => <section className="case-images" key={title}>
+        {text.solutionList.map(({ title, paragraphs }, index) => <section className="case-images" key={title}>
           <div className="case-copy">
             <h3>{index + 1}. {title}</h3>
             {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <Placeholder split />
-          {extraPlaceholder && <Placeholder split />}
+          {solutionShots[index].map(shot => <CaseComparison
+            key={shot}
+            before={`${comparisonPath}/${shot}-before.png`}
+            after={`${comparisonPath}/${shot}-after.png`}
+            language={language}
+            subject={text.comparisonNames[shot - 3]}
+          />)}
         </section>)}
       </div>
     </CaseSection>
