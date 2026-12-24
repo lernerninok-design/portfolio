@@ -12,7 +12,7 @@ const copy = {
     comparisonNames: ['Главная страница проекта', 'Список экспериментов', 'Настройка эксперимента', 'Отчёт эксперимента'],
     researchVideoLabel: 'Видео к разделу «Проблема и погружение»',
     title: <>Как я упростила запуск <span className="ab-test-term">A/B-тестов</span><br />во внутренней платформе</>,
-    context: 'Контекст',
+    overview: 'Обзор',
     contextText: [
       'Компания планировала отказаться от платного сервиса Variocube и перенести эксперименты во внутреннюю платформу. Для этого продакты, аналитики и маркетологи должны были уметь самостоятельно настроить тест, проверить параметры и разобраться в результатах.',
       'Мы уже выпустили быстрый старт эксперимента с главной и обновлённую форму настройки. По первым отзывам, пользователям стало проще заполнять форму, и они стали реже замечать ошибки при настройке.',
@@ -76,7 +76,7 @@ const copy = {
     comparisonNames: ['Project dashboard', 'Experiment list', 'Experiment setup', 'Experiment report'],
     researchVideoLabel: 'Problem and research video',
     title: <>How I simplified launching A/B tests<br />on an internal platform</>,
-    context: 'Context',
+    overview: 'Overview',
     contextText: [
       'The company planned to move experiments from the paid Variocube service to its internal platform. Product managers, analysts, and marketers needed to be able to configure tests, review the settings, and interpret results independently.',
       'We had already released a quick-start flow from the dashboard and an updated setup form. Early feedback indicated that the form was easier to complete and users noticed fewer errors during setup.',
@@ -137,18 +137,19 @@ const copy = {
   },
 };
 
-export function ABTestingCase({ project, language }) {
+export function ABTestingCase({ project, language, dark }) {
   const text = copy[language];
+  const themeSuffix = dark ? '-dark' : '';
 
   return <CaseLayout title={text.title} project={project}>
-    <CaseSection title={text.context}>
+    <CaseSection title={text.overview}>
       {text.contextText.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       <div>
         {text.facts.map(([label, detail]) => <p key={label}><strong>{label}</strong> — {detail}</p>)}
       </div>
     </CaseSection>
     <CaseMedia language={language}>
-      <img className="case-image" src={`${comparisonPath}/overview.png`} alt={text.overviewAlt} width="1938" height="1047" />
+      <img className="case-image" src={`${comparisonPath}/overview${themeSuffix}.png`} alt={text.overviewAlt} width="1938" height="1047" />
     </CaseMedia>
 
     <CaseSection title={text.task}>
@@ -191,8 +192,8 @@ export function ABTestingCase({ project, language }) {
           </div>
           {solutionShots[index].map(shot => <CaseComparison
             key={shot}
-            before={`${comparisonPath}/${shot}-before.png`}
-            after={`${comparisonPath}/${shot}-after.png`}
+            before={`${comparisonPath}/${shot}-before${themeSuffix}.png`}
+            after={`${comparisonPath}/${shot}-after${themeSuffix}.png`}
             language={language}
             subject={text.comparisonNames[shot - 3]}
           />)}

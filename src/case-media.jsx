@@ -23,7 +23,9 @@ export function CaseMedia({ language, children, interactive = false }) {
       aria-label={text.zoom}
       aria-haspopup="dialog"
       onClick={openPreview}
-    />
+    >
+      {interactive && <span className="case-media__zoom-icon" aria-hidden="true" />}
+    </button>
     <dialog className="case-media-dialog" ref={dialog} aria-label={text.preview} onClose={() => setExpanded(false)}>
       <div className="case-media-dialog__toolbar">
         <button type="button" autoFocus onClick={() => dialog.current.close()}>{text.close}</button>

@@ -5,6 +5,7 @@ import './styles.css';
 import { ABTestingCase } from './ab-testing-case.jsx';
 import { DentistryCase } from './dentistry-case.jsx';
 import { DesignSystemCase } from './design-system-case.jsx';
+import { StudentCase } from './student-case.jsx';
 import { keychainFallbacks, mountKeychain } from '../prototypes/keychain/keychain.js';
 
 const assetUrl = path => `${import.meta.env.BASE_URL}${path}`;
@@ -21,7 +22,7 @@ const projects = [
       'Собрала агентскую среду для интерактивного прототипа (React, PWA), подготовливаю деплой тестового приложения.',
     ],
     metrics: [{ label: 'Steps x2', tone: 'danger', arrow: true }, { label: 'Success rate', arrow: '↗' }, { label: 'Retention', arrow: '↗' }],
-    art: 'student', image: 'student',
+    art: 'student', image: 'student', caseId: 'student',
   },
   {
     category: 'B2B', ai: true, period: 'февраль-апрель 2026',
@@ -94,6 +95,7 @@ const englishProjects = [
 ];
 
 const casePages = {
+  student: StudentCase,
   'ab-testing': ABTestingCase,
   'design-system': DesignSystemCase,
   dentistry: DentistryCase,
@@ -105,6 +107,7 @@ const copy = {
     focus: 'Сейчас развиваю навыки AI-native, работаю на стыке дизайна и фронтэнда:',
     practice: 'от использования нейросетей для всего цикла проектирования продуктов до создания интерактивных прототипов',
     light: 'Включить светлую тему', dark: 'Включить тёмную тему',
+    switchLanguage: 'Switch to English',
     portfolio: 'Портфолио', social: 'Социальные ссылки', footer: 'Ссылки в подвале',
     name: 'Нина Лернер', preview: 'Изображение проекта', home: 'На главную',
   },
@@ -113,6 +116,7 @@ const copy = {
     focus: 'I’m building my AI-native practice at the intersection of design and frontend development:',
     practice: 'from using AI throughout the product design process to building interactive prototypes.',
     light: 'Switch to light mode', dark: 'Switch to dark mode',
+    switchLanguage: 'Переключить на русский',
     portfolio: 'Portfolio', social: 'Social links', footer: 'Footer links',
     name: 'Nina Lerner', preview: 'Project preview', home: 'Back to home',
   },
@@ -144,16 +148,26 @@ function SocialLinks({ footer = false, text }) {
   </nav>;
 }
 
-function Header({ text, homeHref }) {
+function Header({ text, homeHref, dark, language, toggleTheme, toggleLanguage }) {
   const identity = <>
     <img className="avatar" src={assetUrl('nina-avatar.png')} alt={text.name} />
     <div><div className="name">Nina Lerner</div><div className="role">Product UX/UI designer</div></div>
   </>;
+  const nextLanguage = language === 'ru' ? 'en' : 'ru';
+  const themeLabel = dark ? text.light : text.dark;
 
   return <header className="header content-width">
     {homeHref
       ? <a className="identity" href={homeHref} aria-label={text.home}>{identity}</a>
       : <div className="identity">{identity}</div>}
+    {homeHref && <div className="case-switches">
+      <button type="button" onClick={toggleLanguage} lang={nextLanguage} aria-label={text.switchLanguage} title={text.switchLanguage}>
+        <img src={assetUrl(`switches/${nextLanguage}.svg`)} alt="" width="43" height="21" />
+      </button>
+      <button type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+        <img src={assetUrl(`switches/${dark ? 'light' : 'dark'}.svg`)} alt="" width="21" height="21" />
+      </button>
+    </div>}
     <SocialLinks text={text} />
   </header>;
 }
@@ -195,8 +209,6 @@ function ProjectCard({ project, text }) {
 function HeroKeychain({ dark, language, text, toggleTheme, toggleLanguage }) {
   const stage = useRef(null);
   const scene = useRef(null);
-  const languageLabel = language === 'ru' ? 'Switch to English' : 'Переключить на русский';
-
   useLayoutEffect(() => {
     const animation = mountKeychain(stage.current);
     scene.current = animation;
@@ -210,7 +222,7 @@ function HeroKeychain({ dark, language, text, toggleTheme, toggleLanguage }) {
       <img className="hero-keychain" src={keychainFallbacks[dark ? 'dark' : 'light']} alt="" />
       <canvas className="hero-keychain" aria-hidden="true" hidden />
       <button className="keychain-charm theme-toggle" data-keychain-control="theme" type="button" onClick={toggleTheme} aria-label={dark ? text.light : text.dark} aria-pressed={dark} title={dark ? text.light : text.dark} />
-      <button className="keychain-charm language-toggle" data-keychain-control="language" type="button" onClick={toggleLanguage} lang={language === 'ru' ? 'en' : 'ru'} aria-label={languageLabel} title={languageLabel} />
+      <button className="keychain-charm language-toggle" data-keychain-control="language" type="button" onClick={toggleLanguage} lang={language === 'ru' ? 'en' : 'ru'} aria-label={text.switchLanguage} title={text.switchLanguage} />
     </div>
   );
 }
@@ -259,7 +271,7 @@ function App() {
 
   return <div className={`page${dark ? ' page--dark' : ''}${activeCase ? ' page--case' : ''}`} data-language={language}>
     {!activeCase && <HeroKeychain dark={dark} language={language} text={text} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />}
-    <Header text={text} homeHref={activeCase ? caseUrl() : undefined} />
+    <Header text={text} homeHref={CasePage ? caseUrl() : undefined} dark={dark} language={language} toggleTheme={toggleTheme} toggleLanguage={toggleLanguage} />
     <main className="content-width main-content">
       {CasePage ? <CasePage key={`${activeCase.caseId}-${dark}`} project={activeCase} language={language} dark={dark} /> : <section className="panel" aria-label={text.portfolio}>
         <div className="intro">

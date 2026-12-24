@@ -10,7 +10,7 @@ const imageBase = `${import.meta.env.BASE_URL}projects/dentistry/`;
 const caseText = {
   ru: {
     title: 'Как приложение для стоматологии передало пациентам управление визитами и разгрузило администраторов',
-    context: 'Контекст',
+    overview: 'Обзор',
     firstVisitDemoAlt: 'Три телефона. На среднем после заставки «Одонтия» курсор закрывает знакомство с приложением, повторяет запись, выбирает оплату после приёма и включает напоминание на экране подтверждения.',
     introduction: '«Одонтия» — сеть стоматологических клиник. Целевая аудитория — пациенты, которые записываются на приём и управляют визитами. Я отвечала за сценарий записи и управления визитом в мобильном приложении. Мы выпустили MVP, чтобы дать пациентам полный контроль над визитом и разгрузить администраторов.',
     facts: [
@@ -54,7 +54,7 @@ const caseText = {
   },
   en: {
     title: 'How a dental care app gave patients control over their visits and reduced the workload for reception staff',
-    context: 'Context',
+    overview: 'Overview',
     firstVisitDemoAlt: 'Three phones. On the center phone, the cursor closes the Odontia introduction, repeats a booking, selects payment after the visit, and enables reminders on the confirmation screen.',
     introduction: 'Odontia is a network of dental clinics. The app serves patients who book appointments and manage their visits. I was responsible for the booking and visit management flow. We released an MVP to give patients full control over their visits and reduce the workload for reception staff.',
     facts: [
@@ -103,7 +103,7 @@ export function DentistryCase({ project, language, dark }) {
   const themeSuffix = dark ? '-dark' : '';
 
   return <CaseLayout title={text.title} project={project}>
-    <CaseSection title={text.context}>
+    <CaseSection title={text.overview}>
       <p>{text.introduction}</p>
       <div>{text.facts.map(([label, value]) => <div key={label}><strong>{label}</strong> — {value}</div>)}</div>
     </CaseSection>
